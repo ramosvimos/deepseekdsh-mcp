@@ -1,0 +1,8 @@
+name = "deepseekdsh-mcp"
+main = "src/index.js"
+compatibility_date = "2025-03-01"
+
+# Bind your custom domain after creating the Worker in Cloudflare:
+# routes = [
+#   { pattern = "mcp.deepseekdsh.com", custom_domain = true }
+# ]

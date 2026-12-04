@@ -1,0 +1,17 @@
+{
+  "name": "deepseekdsh-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Agent Skill (deepseekdsh-docs) and Cloudflare Worker Streamable HTTP MCP Server for DeepSeekDSH (deepseekdsh.com).",
+  "license": "MIT",
+  "homepage": "https://deepseekdsh.com/tools/agent-skill-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ramosvimos/deepseekdsh-mcp.git"
+  },
+  "scripts": {
+    "test": "node --test mcp-server/test/mcp.test.mjs && node skills/deepseekdsh-docs/scripts/query-dsh.mjs search \"mcp\" --lang zh --limit 2",
+    "mcp:dev": "cd mcp-server && npx wrangler dev",
+    "mcp:deploy": "cd mcp-server && npx wrangler deploy"
+  }
+}

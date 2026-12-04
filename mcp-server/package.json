@@ -1,0 +1,12 @@
+{
+  "name": "deepseekdsh-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Remote read-only Streamable HTTP MCP server for DeepSeekDSH (deepseekdsh.com).",
+  "scripts": {
+    "test": "node --test test/mcp.test.mjs",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  }
+}
