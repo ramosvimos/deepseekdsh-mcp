@@ -1,6 +1,6 @@
-# deepseekdsh-docs (Agent Skill)
+# `deepseekdsh-docs` (Agent Skill)
 
-Official-style bilingual Agent Skill for **[DeepSeekDSH (deepseekdsh.com)](https://deepseekdsh.com)** — lets DeepSeek Harness (DSH), Claude Code, Codex, Cursor, and Antigravity search live DSH setup guides, diagnose exact terminal errors, and verify release channels with canonical citations.
+Self-contained, zero-dependency bilingual Agent Skill for **[DeepSeekDSH (deepseekdsh.com)](https://deepseekdsh.com)** — empowering DeepSeek Harness (DSH), Claude Code, OpenAI Codex, Cursor, and Antigravity to search live DSH setup guides, diagnose pasted stack traces, extract clean Markdown sections, verify release channels, and safely convert MCP JSON configs into `cordis.patch.yml`.
 
 ## Install
 
@@ -10,25 +10,27 @@ Official-style bilingual Agent Skill for **[DeepSeekDSH (deepseekdsh.com)](https
 npx skills add ramosvimos/deepseekdsh-mcp --skill deepseekdsh-docs
 ```
 
-### Option 2: Manual copy (DSH / Claude Code / Codex / Cursor)
+### Option 2: Manual copy
 
-Copy the `skills/deepseekdsh-docs/` folder into your agent's skills directory:
+Copy `skills/deepseekdsh-docs/` into your agent's skills directory:
 
 - **DeepSeek Harness (DSH)**: `~/.dsh/skills/deepseekdsh-docs/`
 - **Claude Code**: `~/.claude/skills/deepseekdsh-docs/`
-- **Codex / Universal Agents**: `~/.agents/skills/deepseekdsh-docs/`
+- **Codex / Antigravity / Universal Agents**: `~/.agents/skills/deepseekdsh-docs/`
 
-## Local CLI test (Node.js >= 18, zero dependencies)
+## Local CLI Smoke Test (Node.js >= 18, zero dependencies)
 
 ```bash
-node scripts/query-dsh.mjs search "docker" --lang zh
-node scripts/query-dsh.mjs diagnose "EADDRINUSE 3080" --lang en
-node scripts/query-dsh.mjs read /zh/guides/docker
+node scripts/query-dsh.mjs search "怎么配置api密钥" --lang zh
+node scripts/query-dsh.mjs diagnose "EADDRINUSE 127.0.0.1:3080" --lang en --include-top
+node scripts/query-dsh.mjs read /zh/deepseek-harness-mcp --section "Streamable HTTP"
 node scripts/query-dsh.mjs releases --lang zh
+node scripts/query-dsh.mjs topics --lang en
+node scripts/query-dsh.mjs convert '{"mcpServers":{"deepseekdsh":{"type":"http","url":"https://mcp.deepseekdsh.com/mcp"}}}'
 ```
 
 ## Privacy & Independence
 
 - Read-only queries against public `https://deepseekdsh.com` pages and search indices.
-- No API keys, accounts, or user telemetry required.
-- DeepSeekDSH is an independent community guide, unaffiliated with DeepSeek.
+- No API keys, accounts, or telemetry required.
+- DeepSeekDSH is an independent community guide maintained by Linkong, unaffiliated with DeepSeek.

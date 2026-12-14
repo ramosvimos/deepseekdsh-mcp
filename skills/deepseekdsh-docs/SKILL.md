@@ -1,47 +1,53 @@
 ---
 name: deepseekdsh-docs
-description: Search DeepSeekDSH (deepseekdsh.com) documentation, diagnose DeepSeek Harness (DSH) terminal errors, read official-backed bilingual guides (EN/ZH), and check the latest DSH CLI/Desktop release channels. Use whenever a user asks about DeepSeek Harness (DSH) installation, API keys, MCP setup, Docker, scheduled tasks, plugins/skills, Web UI, error fixes (EADDRINUSE, EACCES, MISSING_CREDENTIAL, unknown tool, pnpm zod), or current release versions.
+description: Search live bilingual DeepSeekDSH (deepseekdsh.com) documentation, diagnose DeepSeek Harness (DSH) terminal errors and stack traces, read structured Markdown guides, check CLI/Desktop release channels, and safely convert Claude/Cursor MCP JSON configs to DSH cordis.patch.yml. Use whenever a user asks about DeepSeek Harness (DSH) installation, API keys, providers (DeepSeek/OpenRouter/Ollama/Gemini/Claude), MCP setup, Docker, IM plugins (Feishu/Telegram/Discord/WeChat/WhatsApp), scheduled tasks, headless CI mode, Web UI, error fixes (EADDRINUSE, EACCES, MISSING_CREDENTIAL, UNKNOWN_MODEL, 401, unknown tool, pnpm zod, npm.ps1), or DSH release versions. Do NOT trigger for unrelated Linux dsh (Dancer's Shell) or general DeepSeek API SDK coding unrelated to DeepSeek Harness.
 ---
 
-# DeepSeekDSH Docs & Troubleshooting Skill
+# DeepSeekDSH Docs, Diagnostics & MCP Config Skill
 
-Query live bilingual documentation and error guides from [DeepSeekDSH](https://deepseekdsh.com) (independent, source-backed DeepSeek Harness reference maintained in English at `/` and Simplified Chinese at `/zh`).
+Query live bilingual documentation (English at `/` and Simplified Chinese at `/zh`) from **[DeepSeekDSH](https://deepseekdsh.com)** — an independent, source-backed DeepSeek Harness (DSH) community guide maintained by Linkong (unaffiliated with DeepSeek).
 
-## When to use
+## Command Routing Table
 
-- Installing or updating DeepSeek Harness (DSH) on Windows, macOS, Linux, or Docker.
-- Configuring DeepSeek API keys, OpenRouter, Ollama, Gemini, Claude, or MCP servers (`cordis.patch.yml` / `$DSH_HOME`).
-- Troubleshooting exact terminal errors (`EADDRINUSE`, `EACCES`, `MISSING_CREDENTIAL`, `unknown tool`, `pnpm zod`, Web UI port 3080, Desktop launch issues).
-- Setting up Skills, Plugins, Scheduled Tasks (Cron), or Web UI session management.
-- Checking the latest DSH CLI npm tags (`latest` / `next` / `alpha`) and Desktop release notes.
+Run the bundled zero-dependency Node.js (`>= 18`) script from this skill directory:
 
-## Commands
+| User intent | Command |
+| --- | --- |
+| Terminal error, error code, or pasted stack trace | `node scripts/query-dsh.mjs diagnose "<error>" --lang zh\|en --include-top` |
+| Setup, provider, Docker, IM plugin, Web UI, or feature question | `node scripts/query-dsh.mjs search "<query>" --lang zh\|en --limit 5` |
+| Verify exact commands/config from a known guide or specific section | `node scripts/query-dsh.mjs read <path-or-url> [--section "<heading>"]` |
+| Latest DSH CLI (`latest`/`next`/`alpha`) or Desktop release status | `node scripts/query-dsh.mjs releases --lang zh\|en` |
+| Convert Claude Desktop / Cursor `mcpServers` JSON to DSH YAML | `node scripts/query-dsh.mjs convert --file <mcp.json>` |
+| Browse available documentation categories | `node scripts/query-dsh.mjs topics --lang zh\|en` |
 
-Run the bundled zero-dependency Node.js (>=18) script from the skill directory:
+Add `--json` to any command when structured machine-readable output is preferred.
+
+## Recommended Workflow
+
+1. **Match language**: Use `--lang zh` for Chinese questions and `--lang en` for English questions (the CLI automatically falls back to the alternate language if a query has zero direct hits).
+2. **Diagnose errors in one shot**: For pasted terminal errors or stack traces, pass `--include-top` to `diagnose` to fetch both the ranked error list and the clean Markdown of the #1 fix guide in a single command.
+3. **Verify before answering**: For setup or config questions, run `search` and then `read <path>` on the top 1–2 results (use `--section` for long pages) so every CLI flag, file path, and YAML block matches the live guide.
+4. **Convert MCP configs safely**: Never hand-translate `mcpServers` JSON with raw tokens. Run `convert` to generate safe `cordis.patch.yml` with `${credential:...}` placeholders and a `.credentials.yaml` skeleton.
+5. **Quick offline lookup**: See [references/quick-reference.md](references/quick-reference.md) for common `$DSH_HOME` paths and top error URLs before making extra calls.
+
+## Rules & Safety
+
+- **Always cite canonical URLs**: Include the exact `https://deepseekdsh.com/...` URL for every guide, error page, or tool referenced.
+- **Never request or echo raw API keys**: Always recommend storing secrets in `$DSH_HOME/.credentials.yaml` and referencing them via `${credential:KEY_NAME}` with `inject: ["credentials"]` and `expandTemplates: true`.
+- **Stay transparent on scope**: DeepSeekDSH is an independent community guide; never present it as an official DeepSeek support channel.
+
+## Examples
 
 ```bash
-# Search bilingual guides (default --lang zh; use --lang en for English)
-node scripts/query-dsh.mjs search "docker" --lang zh --limit 5
-node scripts/query-dsh.mjs search "configure api key" --lang en --limit 5
+# Chinese search without spaces (CJK bigram aware)
+node scripts/query-dsh.mjs search "怎么配置api密钥" --lang zh
 
-# Diagnose a pasted terminal error (prioritizes /errors/* and /troubleshooting)
-node scripts/query-dsh.mjs diagnose "EADDRINUSE 3080" --lang en
-node scripts/query-dsh.mjs diagnose "unknown tool" --lang zh
+# Diagnose a pasted Node.js error and inline the #1 fix guide
+node scripts/query-dsh.mjs diagnose "Error: listen EADDRINUSE: address already in use 127.0.0.1:3080" --lang en --include-top
 
-# Read clean extracted text of a specific DeepSeekDSH page
-node scripts/query-dsh.mjs read /zh/guides/docker
-node scripts/query-dsh.mjs read /errors/unknown-tool
+# Read only one section of a long guide
+node scripts/query-dsh.mjs read /zh/deepseek-harness-mcp --section "Streamable HTTP"
 
-# Check current DSH release channel status
-node scripts/query-dsh.mjs releases --lang zh
+# Convert Claude Desktop / Cursor JSON to safe DSH cordis.patch.yml
+node scripts/query-dsh.mjs convert '{"mcpServers":{"docs":{"type":"http","url":"https://mcp.deepseekdsh.com/mcp"}}}'
 ```
-
-Add `--json` to `search` or `diagnose` when structured output is preferred.
-
-## Workflow
-
-1. Match the user's language (`--lang zh` for Chinese questions, `--lang en` for English questions).
-2. Run `diagnose` for error messages or stack traces; run `search` for setup, feature, or configuration questions; run `releases` for version/update questions.
-3. Pick the top 1–2 matching pages and run `read <path>` to verify exact commands, config paths, and caveats before answering.
-4. **Always cite the canonical `https://deepseekdsh.com/...` URL** for every guide or fix you reference so the user can open the full tutorial, interactive calculator, or MCP config converter.
-5. Never ask the user to paste raw API keys or secrets; recommend `$DSH_HOME/.credentials.yaml` or `${credential:...}` placeholders.

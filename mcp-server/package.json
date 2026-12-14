@@ -1,12 +1,17 @@
 {
-  "name": "deepseekdsh-mcp",
-  "version": "1.0.0",
+  "name": "deepseekdsh-mcp-worker",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Remote read-only Streamable HTTP MCP server for DeepSeekDSH (deepseekdsh.com).",
+  "description": "Zero-dependency Cloudflare Worker Streamable HTTP + local stdio MCP server for DeepSeekDSH (deepseekdsh.com).",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
-    "test": "node --test test/mcp.test.mjs",
+    "test": "node --test test/*.test.mjs",
+    "stdio": "node src/stdio.js",
     "dev": "npx wrangler dev",
-    "deploy": "npx wrangler deploy"
+    "deploy": "npx wrangler deploy",
+    "bench": "node bench/search.mjs"
   }
 }
