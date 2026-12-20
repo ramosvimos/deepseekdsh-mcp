@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeekDSH 文档检索 MCP 与技能包",
+    "description": "一键接入本站免登录远程 MCP（mcp.deepseekdsh.com）与 deepseekdsh-docs 双语查文档/报错诊断技能。"
+  }
+}

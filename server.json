@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "com.deepseekdsh/deepseekdsh-mcp",
   "title": "DeepSeekDSH Docs, Diagnostics & MCP Config Server",
-  "description": "Local zero-dependency, read-only bilingual (EN/ZH) MCP server & Agent Skill for DeepSeek Harness (DSH): search guides, read structured Markdown docs, diagnose terminal stack traces, track CLI/Desktop release channels, and safely convert MCP JSON to DSH cordis.patch.yml.",
-  "version": "2.0.0",
+  "description": "Zero-dependency DSH plugin bundle, read-only bilingual (EN/ZH) MCP server & Agent Skill for DeepSeek Harness (DSH): search guides, read structured Markdown docs, diagnose terminal stack traces, track CLI/Desktop release channels, and safely convert MCP JSON to DSH cordis.patch.yml.",
+  "version": "2.1.0",
   "websiteUrl": "https://deepseekdsh.com/tools/agent-skill-mcp",
   "repository": {
     "url": "https://github.com/ramosvimos/deepseekdsh-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "deepseekdsh-mcp",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "transport": {
         "type": "stdio"
       }

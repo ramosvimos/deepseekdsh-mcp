@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [2.1.0] - 2026-12-20
+
+### Added
+- **Native DeepSeek Harness (`dsh.bundle`) support**: install directly inside DSH Desktop / Web **Plugins → + Add plugin** (`github:ramosvimos/deepseekdsh-mcp`) or via `dsh plugin --profile web add github:ramosvimos/deepseekdsh-mcp` with zero external dependencies and no `allowBuilds` prompt.
+- **Automatic dual mounting (`cordis.patch.yml`)**: mounts the keyless `https://mcp.deepseekdsh.com/mcp` Streamable HTTP MCP server (`@deepseek-ai/dsh-mcp-client`) and registers the bundled `deepseekdsh-docs` Skill (`deepseekdsh-mcp/dsh-skill`) on `ctx.skills` simultaneously, plus localized Chinese & English plugin metadata (`locale/zh.json`, `locale/en.json`).
+
 ## [2.0.0] - 2026-12-14
 
 ### Added

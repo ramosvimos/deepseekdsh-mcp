@@ -54,9 +54,10 @@ flowchart LR
 
 | Mode | Best For | Install / Run | Requirements |
 | --- | --- | --- | --- |
-| **1. Agent Skill (`deepseekdsh-docs`)** *(Recommended)* | DeepSeek Harness, Claude Code, Codex, Cursor, Antigravity | `npx skills add ramosvimos/deepseekdsh-mcp --skill deepseekdsh-docs` | Node.js >= 18 |
-| **2. Local Stdio MCP Server** *(Recommended for MCP clients)* | Claude Desktop, Claude Code, Cursor, VS Code, DSH, MCP Inspector | `node mcp-server/src/stdio.js` | Node.js >= 18 |
-| **3. Self-Hosted Cloudflare Worker** *(Optional)* | Teams wanting a private Streamable HTTP endpoint on their own Cloudflare account | `cd mcp-server && npx wrangler deploy` | Cloudflare account |
+| **1. DSH Native Plugin Bundle** *(Recommended for DSH Desktop/Web)* | Mounts both the remote MCP server and `deepseekdsh-docs` Skill via **Plugins → + Add plugin** | Paste `github:ramosvimos/deepseekdsh-mcp` (or `dsh plugin --profile web add github:ramosvimos/deepseekdsh-mcp`) | DeepSeek Harness |
+| **2. Agent Skill (`deepseekdsh-docs`)** *(Recommended across agents)* | DeepSeek Harness, Claude Code, Codex, Cursor, Antigravity | `npx skills add ramosvimos/deepseekdsh-mcp --skill deepseekdsh-docs` | Node.js >= 18 |
+| **3. Local Stdio MCP Server** | Claude Desktop, Claude Code, Cursor, VS Code, DSH, MCP Inspector | `node mcp-server/src/stdio.js` | Node.js >= 18 |
+| **4. Remote Streamable HTTP MCP** | Connect directly to `https://mcp.deepseekdsh.com/mcp` or self-host on Cloudflare Workers | `https://mcp.deepseekdsh.com/mcp` (`cd mcp-server && npx wrangler deploy`) | Streamable HTTP client |
 
 ---
 

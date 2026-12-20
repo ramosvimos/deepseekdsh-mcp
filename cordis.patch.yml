@@ -1,0 +1,9 @@
+- insert:
+    - id: mcp-deepseekdsh
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: deepseekdsh
+        transport: streamable-http
+        url: https://mcp.deepseekdsh.com/mcp
+    - id: skill-deepseekdsh-docs
+      name: 'deepseekdsh-mcp/dsh-skill'

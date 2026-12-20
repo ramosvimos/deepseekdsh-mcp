@@ -79,7 +79,7 @@ const NAMED_ENTITIES = {
 };
 
 export function printHelp() {
-  console.log(`DeepSeekDSH Docs & Config CLI v2.0.0
+  console.log(`DeepSeekDSH Docs & Config CLI v2.1.0
 
 Usage:
   node query-dsh.mjs search <query> [--lang zh|en] [--category <name>] [--limit 5] [--json]

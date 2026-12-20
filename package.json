@@ -1,8 +1,8 @@
 {
   "name": "deepseekdsh-mcp",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "module",
-  "description": "Zero-dependency MCP Server (Cloudflare Worker Streamable HTTP + local stdio) and bilingual Agent Skill for DeepSeekDSH (deepseekdsh.com).",
+  "description": "Zero-dependency DSH plugin bundle, MCP Server (Cloudflare Worker Streamable HTTP + local stdio), and bilingual Agent Skill for DeepSeekDSH (deepseekdsh.com).",
   "license": "MIT",
   "homepage": "https://deepseekdsh.com/tools/agent-skill-mcp",
   "repository": {
@@ -24,6 +24,7 @@
     "deepseek",
     "deepseek-harness",
     "dsh",
+    "dsh-plugin",
     "cloudflare-workers",
     "zero-dependencies"
   ],
@@ -34,9 +35,15 @@
   "exports": {
     ".": "./mcp-server/src/index.js",
     "./stdio": "./mcp-server/src/stdio.js",
-    "./converter": "./mcp-server/src/converter.js"
+    "./converter": "./mcp-server/src/converter.js",
+    "./dsh-skill": "./mcp-server/src/dsh-skill-provider.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
   },
   "files": [
+    "cordis.patch.yml",
+    "locale",
     "mcp-server/src",
     "mcp-server/wrangler.toml",
     "skills/deepseekdsh-docs",
@@ -45,6 +52,11 @@
     "README.zh-CN.md",
     "LICENSE"
   ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
   "scripts": {
     "test": "node --test mcp-server/test/*.test.mjs",
     "test:live": "node skills/deepseekdsh-docs/scripts/query-dsh.mjs search \"怎么配置api密钥\" --lang zh --limit 2 && node skills/deepseekdsh-docs/scripts/query-dsh.mjs diagnose \"EADDRINUSE 3080\" --lang en --limit 2 && node mcp-server/bench/search.mjs",

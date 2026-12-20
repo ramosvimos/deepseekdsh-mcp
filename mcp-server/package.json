@@ -1,6 +1,6 @@
 {
   "name": "deepseekdsh-mcp-worker",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "description": "Zero-dependency Cloudflare Worker Streamable HTTP + local stdio MCP server for DeepSeekDSH (deepseekdsh.com).",

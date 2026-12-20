@@ -31,13 +31,14 @@
 
 ---
 
-## 三种接入方式
+## 四种接入方式
 
 | 接入方式 | 适用场景 | 安装 / 启动方式 | 依赖要求 |
 | --- | --- | --- | --- |
-| **1. Agent Skill（`deepseekdsh-docs`）** *（推荐）* | DSH、Claude Code、Codex、Cursor、Antigravity | `npx skills add ramosvimos/deepseekdsh-mcp --skill deepseekdsh-docs` | Node.js >= 18 |
-| **2. 本地 Stdio MCP Server** *（MCP 客户端推荐）* | Claude Desktop、Claude Code、Cursor、VS Code、DSH、MCP Inspector | `node mcp-server/src/stdio.js` | Node.js >= 18 |
-| **3. 自部署 Cloudflare Worker** *（可选）* | 团队在自己的 Cloudflare 账号下部署远程 Streamable HTTP 端点 | `cd mcp-server && npx wrangler deploy` | Cloudflare 账号 |
+| **1. DSH 插件一键安装** *（DSH 桌面端/网页端首选）* | 在 DSH 左侧栏「插件 → + 添加插件」同时启用远程 MCP 与 `deepseekdsh-docs` 技能 | 粘贴 `github:ramosvimos/deepseekdsh-mcp`（或运行 `dsh plugin --profile web add github:ramosvimos/deepseekdsh-mcp`） | DeepSeek Harness |
+| **2. Agent Skill（`deepseekdsh-docs`）** *（跨客户端推荐）* | DSH、Claude Code、Codex、Cursor、Antigravity | `npx skills add ramosvimos/deepseekdsh-mcp --skill deepseekdsh-docs` | Node.js >= 18 |
+| **3. 本地 Stdio MCP Server** | Claude Desktop、Claude Code、Cursor、VS Code、DSH、MCP Inspector | `node mcp-server/src/stdio.js` | Node.js >= 18 |
+| **4. 远程 Streamable HTTP MCP** | 免部署直连 `https://mcp.deepseekdsh.com/mcp`，或 `npx wrangler deploy` 自部署 | 填入 `https://mcp.deepseekdsh.com/mcp` | 支持 HTTP MCP 的客户端 |
 
 ---
 

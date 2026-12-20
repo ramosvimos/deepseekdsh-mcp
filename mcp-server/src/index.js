@@ -9,7 +9,7 @@ import {
 
 export const SERVER_INFO = {
   name: "deepseekdsh-mcp",
-  version: "2.0.0",
+  version: "2.1.0",
 };
 
 export const SUPPORTED_PROTOCOL_VERSIONS = ["2025-03-26", "2024-11-05"];
